@@ -10,11 +10,11 @@
 
 ## Live demo
 
-| | |
-| --- | --- |
-| **Live app** | 🔗 _TODO: add Vercel/Netlify deployment URL_ |
-| **Demo video (1–2 min)** | 🔗 _TODO: add demo video link_ |
-| **Sample transaction** | 🔗 _TODO: add a `stellar.expert` link to a confirmed `paint_pixel` transaction_ |
+|                          |                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------- |
+| **Live app**             | 🔗 _TODO: add Vercel/Netlify deployment URL_                                    |
+| **Demo video (1–2 min)** | 🔗 _TODO: add demo video link_                                                  |
+| **Sample transaction**   | 🔗 _TODO: add a `stellar.expert` link to a confirmed `paint_pixel` transaction_ |
 
 ---
 

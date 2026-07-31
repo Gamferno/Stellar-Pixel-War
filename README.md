@@ -4,7 +4,17 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Contracts](https://img.shields.io/badge/contracts%20tested-18/18-brightgreen)
-![CI](https://github.com/user/pixelwar-stellar/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Gamferno/Pixel-War/actions/workflows/ci.yml/badge.svg)
+
+---
+
+## Live demo
+
+| | |
+| --- | --- |
+| **Live app** | 🔗 _TODO: add Vercel/Netlify deployment URL_ |
+| **Demo video (1–2 min)** | 🔗 _TODO: add demo video link_ |
+| **Sample transaction** | 🔗 _TODO: add a `stellar.expert` link to a confirmed `paint_pixel` transaction_ |
 
 ---
 
@@ -234,8 +244,8 @@ rustup target add wasm32v1-none
 ### 1. Clone & install
 
 ```bash
-git clone https://github.com/user/pixelwar-stellar.git
-cd pixelwar-stellar
+git clone https://github.com/Gamferno/Pixel-War.git
+cd Pixel-War
 npm install
 ```
 
@@ -294,16 +304,18 @@ cd contracts && cargo test
 
 ### Contract IDs (Testnet)
 
-These placeholder addresses must be updated after deployment. Set in `src/lib/constants.ts`:
+Deployed and initialized on Stellar Testnet. Set in `src/lib/constants.ts`:
 
 ```ts
 export const CONTRACT_PIXEL =
-  'CBVGVU6GKMFXHZJZIEQ7RTB7QZKQY3DJMPCPMG7NEJQRDUUT4PCSKNO5';
+  'CDJYNWLYI3L4TO6PJOFPOYO62A5D2C7JNZONXE32QXXLHOGUV6D6Y6BX';
 export const CONTRACT_LEADERBOARD =
-  'CAZ3SQHOHBTMS3K6FFKQR6T34OYS4TUEPY2N7WNGK4SL4XSRG7UOT5AW';
+  'CDG7TNZ472PU2LDR2ZMBPZXZ5Y6535FF5HN2ZX23GKKSQWVOUMQAV7RQ';
 export const CONTRACT_ACHIEVEMENT =
-  'CDOVNOJE6TRHLSALXVHAJOUEYBY6RNDKS3PTWR7AZMGKKONZXT42WFJH';
+  'CAPC4PGZNFSUUGWOBNPZ4IXCMMVRPJG7BAIENX2HN4FM33V777W2P7NO';
 ```
+
+View live on [stellar.expert](https://stellar.expert/explorer/testnet/contract/CDJYNWLYI3L4TO6PJOFPOYO62A5D2C7JNZONXE32QXXLHOGUV6D6Y6BX) (Pixel contract).
 
 ---
 
@@ -317,36 +329,38 @@ npx vercel --prod
 
 The Next.js app builds to static + server-rendered pages. No environment variables required.
 
+Live deployment: _TODO: add Vercel/Netlify URL once deployed (see [Live demo](#live-demo) above)._
+
 ### Contracts (Stellar Testnet)
 
 ```bash
-# Install the Soroban CLI
-npm install -g soroban-cli
-
-# Deploy
-soroban contract deploy \
-  --wasm contracts/target/wasm32v1-none/release/pixelwar_pixel_contract.wasm \
+stellar contract deploy \
+  --wasm public/wasm/pixelwar_pixel_contract.wasm \
   --network testnet \
-  --source <SECRET_KEY>
+  --source <SECRET_KEY> | tail -1
 
-soroban contract invoke --id <CONTRACT_ID> --network testnet \
+stellar contract invoke --id <CONTRACT_ID> --network testnet \
   --source <SECRET_KEY> \
   -- init --admin <ADMIN_ADDRESS>
 ```
+
+See [`DEPLOY.md`](./DEPLOY.md) for the full sequence across all three contracts.
 
 ---
 
 ## Screenshots
 
-|                        |                                    |
-| ---------------------- | ---------------------------------- |
-| **Landing Page**       | ![](./screenshots/landing.png)     |
-| **Canvas (Dashboard)** | ![](./screenshots/canvas.png)      |
-| **Paint Transaction**  | ![](./screenshots/paint-tx.png)    |
-| **Leaderboard**        | ![](./screenshots/leaderboard.png) |
-| **Profile + Badges**   | ![](./screenshots/profile.png)     |
+### Mobile responsive UI
 
-> Add screenshots to `screenshots/` directory.
+![Mobile responsive dashboard](./screenshots/mobile-responsive.png)
+
+### CI/CD pipeline running
+
+![GitHub Actions CI run — all jobs passing](./screenshots/ci-cd-pipeline.png)
+
+### Test output (26 passing: 8 vitest + 18 contract tests)
+
+![Test output — vitest and cargo test passing](./screenshots/test-output.png)
 
 ---
 

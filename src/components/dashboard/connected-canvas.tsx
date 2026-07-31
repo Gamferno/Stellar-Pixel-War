@@ -239,8 +239,7 @@ export function ConnectedCanvas() {
     async (newCount: number) => {
       if (!state.address) return;
 
-      const badgeIds: number[] = [];
-      if (newCount === 1) badgeIds.push(1);
+      const badgeIds: number[] = [1];
       if (newCount === 10) badgeIds.push(2);
       if (newCount === 100) badgeIds.push(3);
 

@@ -11,7 +11,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 const navItems = [
   { icon: Palette, label: 'Canvas', href: '/dashboard' },
   { icon: Trophy, label: 'Leaderboard', href: '/dashboard/leaderboard' },
-  { icon: Award, label: 'Achievements', href: '#' },
+  { icon: Award, label: 'Achievements', href: '/dashboard/profile' },
   { icon: User, label: 'Profile', href: '/dashboard/profile' },
 ];
 

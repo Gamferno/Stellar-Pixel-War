@@ -13,7 +13,7 @@
 |                          |                                                                                                                                          |
 | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | **Live app**             | 🔗 [pixel-war-tau.vercel.app](https://pixel-war-tau.vercel.app/)                                                                         |
-| **Demo video (1–2 min)** | 🔗 _TODO: add demo video link_                                                                                                           |
+| **Demo video (1–2 min)** | 🔗 [Watch on Google Drive](https://drive.google.com/file/d/1y0BWY99DLYD7eHjQGbn09XBnprYPQKPV/view?usp=sharing)                           |
 | **Sample transaction**   | 🔗 [View on stellar.expert](https://stellar.expert/explorer/testnet/tx/b72650a0f3f39a893731c17ae1cd8bf23ea106984db897b79dae807a9b3de912) |
 
 ---

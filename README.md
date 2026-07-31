@@ -10,11 +10,11 @@
 
 ## Live demo
 
-|                          |                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------- |
-| **Live app**             | 🔗 _TODO: add Vercel/Netlify deployment URL_                                    |
-| **Demo video (1–2 min)** | 🔗 _TODO: add demo video link_                                                  |
-| **Sample transaction**   | 🔗 _TODO: add a `stellar.expert` link to a confirmed `paint_pixel` transaction_ |
+|                          |                                                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Live app**             | 🔗 [pixel-war-tau.vercel.app](https://pixel-war-tau.vercel.app/)                                                                         |
+| **Demo video (1–2 min)** | 🔗 _TODO: add demo video link_                                                                                                           |
+| **Sample transaction**   | 🔗 [View on stellar.expert](https://stellar.expert/explorer/testnet/tx/b72650a0f3f39a893731c17ae1cd8bf23ea106984db897b79dae807a9b3de912) |
 
 ---
 
@@ -329,7 +329,7 @@ npx vercel --prod
 
 The Next.js app builds to static + server-rendered pages. No environment variables required.
 
-Live deployment: _TODO: add Vercel/Netlify URL once deployed (see [Live demo](#live-demo) above)._
+Live deployment: [pixel-war-tau.vercel.app](https://pixel-war-tau.vercel.app/)
 
 ### Contracts (Stellar Testnet)
 

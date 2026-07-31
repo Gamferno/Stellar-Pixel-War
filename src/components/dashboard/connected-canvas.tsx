@@ -214,6 +214,27 @@ export function ConnectedCanvas() {
     return unsub;
   }, [subscribe]);
 
+  const addLeaderboardScore = useCallback(async () => {
+    if (!state.address) return;
+
+    try {
+      const { getLeaderboardContract } = await import('@/lib/contracts');
+      const leaderboardClient = await getLeaderboardContract(
+        signTransaction,
+        state.address,
+      );
+
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const tx = await (leaderboardClient as any).add_score({
+        player: state.address,
+        delta: 1,
+      });
+      await tx.signAndSend();
+    } catch {
+      /* leaderboard scoring is non-blocking */
+    }
+  }, [state.address, signTransaction]);
+
   const awardBadges = useCallback(
     async (newCount: number) => {
       if (!state.address) return;
@@ -291,6 +312,7 @@ export function ConnectedCanvas() {
 
         setPixelCount((prev) => {
           const newCount = prev + 1;
+          addLeaderboardScore();
           awardBadges(newCount);
           return newCount;
         });
@@ -334,7 +356,13 @@ export function ConnectedCanvas() {
         }
       }
     },
-    [txStatus.type, state.address, signTransaction, awardBadges],
+    [
+      txStatus.type,
+      state.address,
+      signTransaction,
+      awardBadges,
+      addLeaderboardScore,
+    ],
   );
 
   if (state.status !== 'connected') {

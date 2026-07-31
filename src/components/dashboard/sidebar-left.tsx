@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Palette, Trophy, Award, User, Menu, X } from 'lucide-react';
+import { Palette, Trophy, User, Menu, X } from 'lucide-react';
 import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,7 +11,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 const navItems = [
   { icon: Palette, label: 'Canvas', href: '/dashboard' },
   { icon: Trophy, label: 'Leaderboard', href: '/dashboard/leaderboard' },
-  { icon: Award, label: 'Achievements', href: '/dashboard/profile' },
   { icon: User, label: 'Profile', href: '/dashboard/profile' },
 ];
 
